@@ -20,3 +20,7 @@ jobs:
     # Usamos $(date +%s) para darle una etiqueta única basada en la hora
     - name: Construir imagen Docker
       run: docker build . --file Dockerfile --tag mi-api-devops:$(date +%s)
+    
+    - name: Mensaje Secreto
+      run: echo "¡Hola mundo, soy un experto en DevOps!"
+
