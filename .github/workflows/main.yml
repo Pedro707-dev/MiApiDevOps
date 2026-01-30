@@ -1,0 +1,22 @@
+name: Docker Build CI
+
+# ¿CUÁNDO se activa el robot?
+on:
+  push:
+    branches: [ "main" ] # Cada vez que alguien haga push a la rama 'main'
+
+# ¿QUÉ tiene que hacer?
+jobs:
+  build-test:
+    # Le pedimos a GitHub que nos preste una máquina virtual con Ubuntu (¡es gratis!)
+    runs-on: ubuntu-latest
+
+    steps:
+    # Paso 1: El robot descarga tu código del repositorio
+    - name: Checkout del código
+      uses: actions/checkout@v4
+
+    # Paso 2: El robot intenta construir la imagen usando tu Dockerfile
+    # Usamos $(date +%s) para darle una etiqueta única basada en la hora
+    - name: Construir imagen Docker
+      run: docker build . --file Dockerfile --tag mi-api-devops:$(date +%s)
